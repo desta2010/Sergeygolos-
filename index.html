@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Серёжа · голос</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #1a0f0c 0%, #2d1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            border-radius: 60px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffb6c1, #ffdab9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        .sub {
+            color: #ffb6c1;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        .audio-player {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 120px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid #ff8a8a;
+        }
+        audio {
+            width: 100%;
+            height: 55px;
+            border-radius: 50px;
+            outline: none;
+        }
+        audio::-webkit-media-controls-panel {
+            background: #ffd0d0;
+        }
+        .btn {
+            background: linear-gradient(145deg, #ff6b6b, #ffb347);
+            border: none;
+            color: white;
+            padding: 20px 50px;
+            font-size: 2rem;
+            border-radius: 80px;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 0 15px 0 #a13d3d;
+            transition: 0.2s;
+            margin-top: 30px;
+            border: 2px solid #fff0f0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 7px 0 #a13d3d;
+        }
+        .footer {
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+        }
+        .emoji-big {
+            font-size: 5rem;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff6b6b); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 30px #ffb347); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji-big">💋🎤</div>
+        <h1>Серёжа, слушай</h1>
+        <div class="sub">нажми и услышишь кое-что...</div>
+
+        <!-- Аудиоплеер (встроенный) -->
+        <div class="audio-player">
+            <audio id="sergeiAudio" controls preload="auto">
+                <!-- Прямая ссылка на твой файл с Google Диска -->
+                <source src="https://drive.google.com/uc?export=download&id=1wr6FAme2B_kBcFAn-Wkxglx5q-b-I8aH" type="audio/mp4">
+                Твой браузер не поддерживает аудио.
+            </audio>
+        </div>
+
+        <!-- Кнопка быстрого воспроизведения -->
+        <button class="btn" onclick="document.getElementById('sergeiAudio').play()">
+            ▶️ СЫГРАЙ
+        </button>
+
+        <div class="footer">
+            ❤️ от девочек с любовью ❤️
+        </div>
+    </div>
+
+    <script>
+        // Небольшая хитрость: чтобы на мобильных точно запускалось по кнопке
+        document.querySelector('.btn').addEventListener('click', function(e) {
+            const audio = document.getElementById('sergeiAudio');
+            audio.play().catch(error => {
+                alert('Нажми на страницу ещё раз и попробуй снова (нужно разрешение браузера)');
+            });
+        });
+    </script>
+</body>
+</html>
